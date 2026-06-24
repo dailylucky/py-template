@@ -4,6 +4,8 @@
 
 ## 速查索引
 
+### 基础篇
+
 | 文件 | 数据结构 | LeetCode 高频场景 |
 |------|---------|-----------------|
 | `01_list.py` | `list` | 双指针、滑动窗口、排序、子数组、前缀和、差分 |
@@ -18,6 +20,18 @@
 | `10_itertools.py` | `accumulate` / `groupby` / `permutations` / `combinations` / `product` / `chain` | 排列组合、前缀和迭代、扁平化 |
 | `11_array.py` | `array.array` | 大量同类型数值的紧凑存储(了解即可) |
 
+### 进阶篇
+
+| 文件 | 主题 | LeetCode 高频场景 |
+|------|------|-----------------|
+| `12_union_find.py` | 并查集(路径压缩 + 按秩合并) | 连通分量、冗余边、账户合并、等式可满足性 |
+| `13_monotonic_stack.py` | 单调栈 | 下一个更大元素、柱状图最大矩形、接雨水 |
+| `14_trie.py` | 字典树(前缀树) | 前缀匹配、单词搜索、自动补全、位运算 Trie |
+| `15_backtrack.py` | 回溯通用模板 | 子集/排列/组合、棋盘、分割、含重复元素去重 |
+| `16_bit_tricks.py` | 位运算技巧 | 异或、lowbit、popcount、2 的幂、状态压缩 |
+| `17_math_utils.py` | 数学工具 | GCD/LCM、质数筛、快速幂、阶乘、容斥 |
+| `18_dp_patterns.py` | 动态规划模式 | LIS、背包、区间DP、买卖股票、打家劫舍、编辑距离 |
+
 ## 常用 import 速查
 
 ```python
@@ -29,6 +43,9 @@ from bisect import bisect_left, bisect_right, insort_left, insort_right
 import itertools
 from itertools import accumulate, groupby, permutations, combinations, product, chain, islice
 import array
+import math
+from math import gcd, lcm, isqrt, factorial, comb, perm
+from functools import reduce, lru_cache
 ```
 
 ## C++ → Python 性能差异
@@ -48,6 +65,9 @@ import array
 ```bash
 # 运行任一文件(自测会输出结果)
 python3 01_list.py
+
+# 批量运行所有文件
+for f in *.py; do python3 "$f" || { echo "FAIL: $f"; exit 1; }; done
 
 # 批量语法检查
 for f in *.py; do python3 -c "import ast; ast.parse(open('$f').read())" && echo "OK: $f"; done
